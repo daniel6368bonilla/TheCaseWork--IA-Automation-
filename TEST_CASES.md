@@ -7,12 +7,12 @@ This file tracks the 15 Jira test cases and their automation progress. Open and 
 | Component | Total | Implemented | Pending implementation |
 | --- | ---: | ---: | ---: |
 | Phone Numbers | 6 | 6 | 0 |
-| URL | 3 | 0 | 3 |
+| URL | 3 | 3 | 0 |
 | Client Name | 3 | 0 | 3 |
 | Template Description | 3 | 0 | 3 |
-| **Total** | **15** | **6** | **9** |
+| **Total** | **15** | **9** | **6** |
 
-The latest Phone Numbers execution on Windows with Google Chrome and WebdriverIO resulted in six passing tests, zero failing tests, and a total execution time of 27 seconds. All six Phone Numbers Jira cases are automated and the documented steps and expected results are covered. The remaining components are pending.
+The latest combined URL and Phone Numbers execution on Windows with Google Chrome and WebdriverIO resulted in nine passing tests, zero failing tests, and a total execution time of 55 seconds. All six Phone Numbers and three URL Jira cases are automated and the documented steps and expected results are covered. The Client Name and Template Description components are pending.
 
 ## Phone Numbers
 
@@ -27,7 +27,7 @@ The latest Phone Numbers execution on Windows with Google Chrome and WebdriverIO
 
 ### Phone Numbers Coverage and Verification
 
-The title, description, preconditions, steps, and expected results of all six Phone Numbers Jira cases were reviewed. The existing automation is in `test/specs/phoneNumbers.test.js` and `test/pageobjects/phoneNumbers.js`.
+The title, description, preconditions, steps, and expected results of all six Phone Numbers Jira cases were reviewed. The automation is in `test/specs/phoneNumbers.test.js` and `test/pageobjects/phoneNumbers.js`, with shared client actions in `test/pageobjects/clients.js`. All six Phone Numbers tests passed the regression run after the URL component was implemented.
 
 **MTQA-6743**
 
@@ -64,9 +64,33 @@ The title, description, preconditions, steps, and expected results of all six Ph
 
 | Jira test case | Title | Automation status |
 | --- | --- | --- |
-| [MTQA-6749](https://mtechqa.atlassian.net/browse/MTQA-6749) | Verify URL Field Input [theCaseWork] | Pending |
-| [MTQA-6750](https://mtechqa.atlassian.net/browse/MTQA-6750) | Verify URL Field Length And Clearing [theCaseWork] | Pending |
-| [MTQA-6751](https://mtechqa.atlassian.net/browse/MTQA-6751) | Verify URL Field When Creating A Client [theCaseWork] | Pending |
+| [MTQA-6749](https://mtechqa.atlassian.net/browse/MTQA-6749) | Verify URL Field Input [theCaseWork] | Automated, passed |
+| [MTQA-6750](https://mtechqa.atlassian.net/browse/MTQA-6750) | Verify URL Field Length And Clearing [theCaseWork] | Automated, passed |
+| [MTQA-6751](https://mtechqa.atlassian.net/browse/MTQA-6751) | Verify URL Field When Creating A Client [theCaseWork] | Automated, passed |
+
+### URL Coverage and Verification
+
+The title, description, preconditions, steps, and expected results of all three URL Jira cases were reviewed. The automation is in `test/specs/url.test.js` and `test/pageobjects/url.js`, with shared client actions in `test/pageobjects/clients.js`.
+
+**MTQA-6749**
+
+- Verify acceptance of HTTP and HTTPS URLs, URLs without a protocol, separate letter and digit strings, special characters, URLs containing spaces, and URLs containing subdomains, paths, and uppercase letters. Verify the entered values and absence of URL validation errors.
+
+**MTQA-6750**
+
+- Enter a generated valid URL, replace it with a dynamically generated 1,500-character string, verify the full string is accepted without validation errors, clear the field, and enter a different valid URL.
+- The application has a 1,500-character input limit. Jira specifies a generated long string without specifying a length, so the test uses the observed maximum length.
+
+**MTQA-6751**
+
+- Create a uniquely named client with an empty URL, locate the new client, and reopen its information to verify the URL remains empty.
+- Create another uniquely named client with a generated valid URL, reopen the new client's information, and verify the saved URL matches the entered URL.
+
+**Shared coverage and compatibility**
+
+- All three tests explicitly verify the Clients page and the creation form are displayed.
+- The URL clearing action reuses the same platform-aware `Key.Ctrl` and Backspace implementation as Phone Numbers. The combined suite passed on Windows. Live macOS execution remains unverified.
+- No application behavior discrepancies with the three URL Jira cases were observed during execution.
 
 ## Client Name
 
