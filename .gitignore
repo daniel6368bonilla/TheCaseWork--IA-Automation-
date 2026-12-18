@@ -1,0 +1,5 @@
+node_modules/
+.wdio/session/
+.env
+.DS_Store
+.agents/
