@@ -60,13 +60,7 @@ class PhoneNumbers extends Clients {
     }
 
     generatePhoneNumber(length) {
-        let number = ''
-
-        for (let i = 0; i < length; i++) {
-            number += Math.floor(Math.random() * 10)
-        }
-
-        return number
+        return this.generateText(length, this.digits)
     }
 
     async enterPhoneNumber(index, number) {

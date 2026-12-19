@@ -12,7 +12,7 @@ This file tracks the 15 Jira test cases and their automation progress. Open and 
 | Template Description | 3 | 3 | 0 |
 | **Total** | **15** | **15** | **0** |
 
-All fifteen Jira test cases are automated. The latest combined execution on Windows with Google Chrome and WebdriverIO resulted in 15 passing tests, zero failing tests, four passing spec files, and a total execution time of 1 minute 50 seconds. All four components have passing results in this single regression run.
+All fifteen Jira test cases are automated. The latest combined execution using `npx wdio run wdio.conf.js` on Windows with Google Chrome resulted in 15 passing tests, zero failing tests, four passing spec files, and a total execution time of 1 minute 46 seconds. All four components have passing results in this single regression run.
 
 ## Phone Numbers
 

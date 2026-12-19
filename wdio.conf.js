@@ -14,7 +14,7 @@ export const config = {
         browserName: 'chrome'
     }],
 
-    logLevel: 'info',
+    logLevel: 'warn',
 
     bail: 0,
 
