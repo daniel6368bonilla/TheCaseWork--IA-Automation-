@@ -8,11 +8,11 @@ This file tracks the 15 Jira test cases and their automation progress. Open and 
 | --- | ---: | ---: | ---: |
 | Phone Numbers | 6 | 6 | 0 |
 | URL | 3 | 3 | 0 |
-| Client Name | 3 | 0 | 3 |
+| Client Name | 3 | 3 | 0 |
 | Template Description | 3 | 0 | 3 |
-| **Total** | **15** | **9** | **6** |
+| **Total** | **15** | **12** | **3** |
 
-The latest combined URL and Phone Numbers execution on Windows with Google Chrome and WebdriverIO resulted in nine passing tests, zero failing tests, and a total execution time of 55 seconds. All six Phone Numbers and three URL Jira cases are automated and the documented steps and expected results are covered. The Client Name and Template Description components are pending.
+All twelve automated Phone Numbers, URL, and Client Name Jira cases have passing results on Windows with Google Chrome and WebdriverIO. The combined run passed eleven tests and failed one whitespace-value assertion. After correcting the matcher to compare the exact raw input value, all three Client Name tests passed on a 32-second rerun. The six Phone Numbers and three URL regression tests passed in the combined run, which took 95 seconds. Only Template Description remains pending.
 
 ## Phone Numbers
 
@@ -27,7 +27,7 @@ The latest combined URL and Phone Numbers execution on Windows with Google Chrom
 
 ### Phone Numbers Coverage and Verification
 
-The title, description, preconditions, steps, and expected results of all six Phone Numbers Jira cases were reviewed. The automation is in `test/specs/phoneNumbers.test.js` and `test/pageobjects/phoneNumbers.js`, with shared client actions in `test/pageobjects/clients.js`. All six Phone Numbers tests passed the regression run after the URL component was implemented.
+The title, description, preconditions, steps, and expected results of all six Phone Numbers Jira cases were reviewed. The automation is in `test/specs/phoneNumbers.test.js` and `test/pageobjects/phoneNumbers.js`, with shared client actions in `test/pageobjects/clients.js`. All six Phone Numbers tests passed the latest regression run after the Client Name component was implemented.
 
 **MTQA-6743**
 
@@ -70,7 +70,7 @@ The title, description, preconditions, steps, and expected results of all six Ph
 
 ### URL Coverage and Verification
 
-The title, description, preconditions, steps, and expected results of all three URL Jira cases were reviewed. The automation is in `test/specs/url.test.js` and `test/pageobjects/url.js`, with shared client actions in `test/pageobjects/clients.js`.
+The title, description, preconditions, steps, and expected results of all three URL Jira cases were reviewed. The automation is in `test/specs/url.test.js` and `test/pageobjects/url.js`, with shared client actions in `test/pageobjects/clients.js`. All three URL tests passed the latest regression run after the Client Name component was implemented.
 
 **MTQA-6749**
 
@@ -96,9 +96,33 @@ The title, description, preconditions, steps, and expected results of all three 
 
 | Jira test case | Title | Automation status |
 | --- | --- | --- |
-| [MTQA-6752](https://mtechqa.atlassian.net/browse/MTQA-6752) | Verify Client Name Field Validation [theCaseWork] | Pending |
-| [MTQA-6753](https://mtechqa.atlassian.net/browse/MTQA-6753) | Verify Client Name Character Limit And Clearing [theCaseWork] | Pending |
-| [MTQA-6754](https://mtechqa.atlassian.net/browse/MTQA-6754) | Verify Client Creation With Different Names [theCaseWork] | Pending |
+| [MTQA-6752](https://mtechqa.atlassian.net/browse/MTQA-6752) | Verify Client Name Field Validation [theCaseWork] | Automated, passed |
+| [MTQA-6753](https://mtechqa.atlassian.net/browse/MTQA-6753) | Verify Client Name Character Limit And Clearing [theCaseWork] | Automated, passed |
+| [MTQA-6754](https://mtechqa.atlassian.net/browse/MTQA-6754) | Verify Client Creation With Different Names [theCaseWork] | Automated, passed |
+
+### Client Name Coverage and Verification
+
+The title, description, preconditions, steps, and expected results of all three Client Name Jira cases were reviewed. The automation is in `test/specs/clientName.test.js` and `test/pageobjects/clientName.js`, with shared client actions and dynamic text generation in `test/pageobjects/clients.js`.
+
+**MTQA-6752**
+
+- Verify that an empty Client Name disables the Create button. Enter a single alphabetic character, then numeric characters, special characters, accented letters, and alphanumeric characters. Verify that each value is accepted without validation errors and that Create is enabled.
+
+**MTQA-6753**
+
+- Verify generated names of 149 and 150 characters are accepted and a 151-character name is limited to 150 characters, the observed maximum.
+- Clear the field using the platform-aware keyboard action and verify the required-field message and disabled Create button. Enter a new valid name and verify the error disappears and Create becomes enabled.
+
+**MTQA-6754**
+
+- Retrieve an existing client name dynamically, preferably from a previously generated automation record. Create a client with that same name and verify the exact matching record count increases by one.
+- Enter a whitespace-only name, verify its exact raw value and an enabled Create button, create the client, and confirm the number of blank-name records increases by one.
+
+**Shared coverage and compatibility**
+
+- All three tests explicitly verify the Clients page and client creation form are displayed. The duplicate and whitespace test creates client records as required by Jira.
+- Client Name and URL reuse the dynamic text generator. Field clearing uses WebdriverIO's platform-aware `Key.Ctrl` and Backspace. The tests passed on Windows. Live macOS execution remains unverified.
+- No application behavior discrepancies with the three Client Name Jira cases were observed. The initial whitespace assertion failed because the value matcher trimmed spaces before comparing them. An exact raw-value comparison preserved the Jira expectation and passed.
 
 ## Template Description
 

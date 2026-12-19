@@ -7,6 +7,10 @@ export default class Clients extends CaseWork {
 
     clientNamePrefix = 'Automation Client'
     emptyValue = ''
+    letters = 'abcdefghijklmnopqrstuvwxyz'
+    digits = '0123456789'
+    specialCharacters = '!@#$%^&*()'
+    sampleLength = 10
 
     get clientsButton() {
         return $('[data-testid="vert-nav-clients-parties"]')
@@ -68,6 +72,14 @@ export default class Clients extends CaseWork {
         await this.createClientButton.click()
     }
 
+    generateText(length, characters = this.letters) {
+        let text = ''
+        for (let index = 0; index < length; index++) {
+            text += characters[Math.floor(Math.random() * characters.length)]
+        }
+        return text
+    }
+
     async enterClientName() {
         const name = `${this.clientNamePrefix} ${Date.now()}`
         await this.clientNameInput.setValue(name)
@@ -94,10 +106,10 @@ export default class Clients extends CaseWork {
         await this.clientsBreadcrumb.click()
     }
 
-    async clearInput(field) {
+    async clearInput(field, focusAfterClear = this.clientNameInput) {
         await field.click()
         await browser.keys([Key.Ctrl, 'a'])
         await browser.keys(Key.Backspace)
-        await this.clientNameInput.click()
+        await focusAfterClear.click()
     }
 }

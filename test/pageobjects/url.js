@@ -5,10 +5,6 @@ class ClientUrl extends Clients {
 
     clientNamePrefix = 'URL Validation'
     domain = 'example.com'
-    letters = 'abcdefghijklmnopqrstuvwxyz'
-    digits = '0123456789'
-    specialCharacters = '!@#$%^&*()'
-    sampleLength = 10
     longInputLength = 1500
 
     get urlInput() {
@@ -21,14 +17,6 @@ class ClientUrl extends Clients {
 
     get savedUrlInput() {
         return $('[data-testid="edit-party-url-input"]')
-    }
-
-    generateText(length, characters = this.letters) {
-        let text = ''
-        for (let index = 0; index < length; index++) {
-            text += characters[Math.floor(Math.random() * characters.length)]
-        }
-        return text
     }
 
     generateUrl(protocol = 'https') {
