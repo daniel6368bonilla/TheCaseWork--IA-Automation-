@@ -1,16 +1,10 @@
-import { $, browser } from '@wdio/globals'
-import { Key } from 'webdriverio'
+import { $ } from '@wdio/globals'
 import CaseWork from './casework.js'
 import Login from './login.js'
 
 export default class Clients extends CaseWork {
 
     clientNamePrefix = 'Automation Client'
-    emptyValue = ''
-    letters = 'abcdefghijklmnopqrstuvwxyz'
-    digits = '0123456789'
-    specialCharacters = '!@#$%^&*()'
-    sampleLength = 10
 
     get clientsButton() {
         return $('[data-testid="vert-nav-clients-parties"]')
@@ -49,22 +43,7 @@ export default class Clients extends CaseWork {
     }
 
     async openClients() {
-        await browser.waitUntil(async () => {
-            return await Login.username.isDisplayed() || await this.clientsButton.isDisplayed()
-        }, { timeout: 15000 })
-
-        if (await Login.username.isDisplayed()) {
-            await Login.login()
-        }
-
-        try {
-            await this.clientsButton.waitForClickable({ timeout: 15000 })
-        } catch {
-            await browser.refresh()
-            await this.clientsButton.waitForClickable()
-        }
-
-        await this.clientsButton.click()
+        await Login.openSection(() => this.clientsButton)
     }
 
     async openCreateClient() {
@@ -72,16 +51,8 @@ export default class Clients extends CaseWork {
         await this.createClientButton.click()
     }
 
-    generateText(length, characters = this.letters) {
-        let text = ''
-        for (let index = 0; index < length; index++) {
-            text += characters[Math.floor(Math.random() * characters.length)]
-        }
-        return text
-    }
-
     async enterClientName() {
-        const name = `${this.clientNamePrefix} ${Date.now()}`
+        const name = this.generateUniqueName(this.clientNamePrefix)
         await this.clientNameInput.setValue(name)
         return name
     }
@@ -107,9 +78,7 @@ export default class Clients extends CaseWork {
     }
 
     async clearInput(field, focusAfterClear = this.clientNameInput) {
-        await field.click()
-        await browser.keys([Key.Ctrl, 'a'])
-        await browser.keys(Key.Backspace)
+        await this.clearField(field)
         await focusAfterClear.click()
     }
 }

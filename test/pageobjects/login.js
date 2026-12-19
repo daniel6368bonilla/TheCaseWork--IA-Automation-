@@ -1,4 +1,4 @@
-import { $ } from '@wdio/globals'
+import { $, browser } from '@wdio/globals'
 import CaseWork from './casework.js'
 
 class Login extends CaseWork {
@@ -20,6 +20,25 @@ class Login extends CaseWork {
         await this.password.setValue(process.env.Casework_Password)
         await this.loginButton.waitForEnabled()
         await this.loginButton.click()
+    }
+
+    async openSection(getButton) {
+        await browser.waitUntil(async () => {
+            return await this.username.isDisplayed() || await getButton().isDisplayed()
+        }, { timeout: 15000 })
+
+        if (await this.username.isDisplayed()) {
+            await this.login()
+        }
+
+        try {
+            await getButton().waitForClickable({ timeout: 15000 })
+        } catch {
+            await browser.refresh()
+            await getButton().waitForClickable()
+        }
+
+        await getButton().click()
     }
 }
 

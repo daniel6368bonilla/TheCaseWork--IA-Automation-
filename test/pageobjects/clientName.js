@@ -6,7 +6,6 @@ class ClientName extends Clients {
 
     clientNamePrefix = 'Client Name Validation'
     maxNameLength = 150
-    accentedLetters = 'áéíóúÁÉÍÓÚñÑüÜ'
     requiredNameError = 'Name is a required field.'
 
     get nameValidationError() {
